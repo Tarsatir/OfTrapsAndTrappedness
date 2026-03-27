@@ -3,30 +3,59 @@
 This repository reproduces all figures from the paper using pre-estimated
 transition matrices. It does **not** include the underlying micro-data.
 
-## Data Availability
+## System Requirements
 
-The transition matrices used in this study were estimated from the
-[EU-SILC](https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions)
-longitudinal micro-data using
-[Pomegranate](https://pomegranate.readthedocs.io/) (Schreiber, 2018).
-EU-SILC micro-data are available to researchers under licence from Eurostat;
-we are therefore unable to share anything at higher granularity than the
-aggregated transition matrices provided here.
+### Software dependencies
 
-## Setup
+- Python >= 3.10
+- numpy 2.2.5, scipy 1.17.1, matplotlib 3.10.8, pandas 3.0.1,
+  geopandas 1.1.3, cartopy 0.25.0, requests 2.32.5
+- Cartopy additionally requires the system libraries **GEOS** and **PROJ**
+  (on macOS: `brew install geos proj`).
+
+All Python dependencies are listed in `requirements.txt`.
+
+### Tested on
+
+- Python 3.13.3 on macOS 15.7.3 (Sequoia), Apple Silicon
+
+### Non-standard hardware
+
+None required.
+
+## Installation Guide
 
 ```bash
+git clone https://github.com/Tarsatir/OfTrapsAndTrappedness.git
+cd OfTrapsAndTrappedness
 pip install -r requirements.txt
 ```
 
-> **Note:** Figure 2 requires [Cartopy](https://scitools.org.uk/cartopy/)
-> which depends on system libraries (GEOS, PROJ). On macOS:
-> `brew install geos proj` before `pip install cartopy`.
-
-## Reproducing the Figures
+On macOS, install Cartopy system dependencies first:
 
 ```bash
-# Full pipeline: compute derived data from matrices, then plot all figures
+brew install geos proj
+```
+
+Typical install time: **< 5 minutes** on a standard desktop with broadband.
+
+## Demo
+
+```bash
+python run_all.py --skip-compute
+```
+
+This uses the pre-computed CSVs to generate all figures without rerunning
+the Monte Carlo simulations.
+
+**Expected output:** PDF and PNG files for Figures 1–3, written to `output/`.
+
+**Expected run time:** ~8 seconds with `--skip-compute`.
+
+## Instructions for Use
+
+```bash
+# Full pipeline: recompute derived data from matrices, then plot all figures
 python run_all.py
 
 # Or individually
@@ -41,22 +70,32 @@ python run_all.py --compute-only
 python run_all.py --skip-compute
 ```
 
-The pipeline first regenerates three intermediate CSV files from the
-transition matrices (`recovery_results.csv`, `normalized_mobility_comparison.csv`,
-`mfpt_trappedness.csv`), then produces all figures.  Pre-computed versions
-of these CSVs are included so that `--skip-compute` works out of the box.
+The full pipeline (`python run_all.py`) first regenerates three intermediate
+CSV files from the transition matrices, then produces all figures.
+Pre-computed versions of these CSVs are included so that `--skip-compute`
+works out of the box.
+
+**Expected run time (full pipeline):** ~40 seconds.
 
 > **Note:** The MFPT computation uses Monte Carlo simulation (50 000 runs)
 > and is therefore stochastic.  Re-running `compute_derived_data.py` will
 > produce values that differ slightly from the bundled CSV.  The bundled
 > version matches the values reported in the paper.
 
-Output files are written to `output/`.
+## Data Availability
+
+The transition matrices used in this study were estimated from the
+[EU-SILC](https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions)
+longitudinal micro-data using
+[Pomegranate](https://pomegranate.readthedocs.io/) (Schreiber, 2018).
+EU-SILC micro-data are available to researchers under licence from Eurostat;
+we are therefore unable to share anything at higher granularity than the
+aggregated transition matrices provided here.
 
 ## Repository Structure
 
 ```
-NHB-pipeline/
+OfTrapsAndTrappedness/
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -123,4 +162,4 @@ probability by starting health level.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT License (OSI-approved). See [LICENSE](LICENSE).
